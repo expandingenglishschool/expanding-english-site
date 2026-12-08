@@ -1,6 +1,6 @@
 # Expanding English — Site e página de links
 
-Endereço oficial: **https://www.expandingenglish.com.br**
+Endereço oficial: **https://expandingenglish.com.br**
 
 Este repositório tem estas páginas:
 
@@ -72,7 +72,7 @@ expanding-english-site/
 │   ├── about-thayna.jpg  Foto da seção "Quem diagnostica" do site
 │   └── avatar-thayna.jpg Foto redonda da página de links (quadrada, 400 × 400 px)
 ├── 404.html              Página exibida quando o endereço não existe
-├── CNAME                 Domínio próprio (www.expandingenglish.com.br) para o GitHub Pages
+├── CNAME                 Domínio próprio (expandingenglish.com.br) para o GitHub Pages
 ├── robots.txt            Libera os buscadores e aponta o sitemap
 ├── sitemap.xml           Lista das páginas para o Google (atualize a data ao mudar uma página)
 ├── .nojekyll             Diz ao GitHub Pages para publicar os arquivos como estão
@@ -162,18 +162,18 @@ Os caminhos dos arquivos no código são relativos (`css/styles.css`, `images/..
 
 ### Domínio próprio: expandingenglish.com.br
 
-O arquivo `CNAME` já vem no pacote com `www.expandingenglish.com.br`. O domínio precisa estar registrado em nome da Thayná (o registro de `.com.br` é feito no Registro.br e tem custo anual).
+O arquivo `CNAME` já vem no pacote com `expandingenglish.com.br`. O domínio precisa estar registrado em nome da Thayná (o registro de `.com.br` é feito no Registro.br e tem custo anual).
 
-1. Em **Settings → Pages → Custom domain**, digite `www.expandingenglish.com.br` e salve (confira que o arquivo `CNAME` continua na raiz do repositório).
+1. Em **Settings → Pages → Custom domain**, digite `expandingenglish.com.br` e salve (confira que o arquivo `CNAME` continua na raiz do repositório).
 2. No painel de DNS onde o domínio foi registrado:
-   - **Domínio raiz** (`expandingenglish.com.br`, para quem digitar sem o www ser levado ao site): quatro registros **A** apontando para
+   - **Domínio raiz** (`expandingenglish.com.br`, o endereço oficial, sem www): quatro registros **A** apontando para
      `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`.
-   - **Subdomínio www**: um registro **CNAME** de `www` para `SEU-USUARIO.github.io` (sem o nome do repositório).
+   - **Subdomínio www**: um registro **CNAME** de `www` para `SEU-USUARIO.github.io` (sem o nome do repositório). Quem digitar com www é levado ao endereço sem www.
 3. A propagação do DNS pode levar até 24 horas. Quando o GitHub liberar, marque **Enforce HTTPS**.
 
-Endereços finais: `www.expandingenglish.com.br/` (site), `/diagnostico/`, `/empresas/`, `/links/`, `/privacidade/` e `/termos/`. **Link do Instagram:** `https://www.expandingenglish.com.br/links/`. Para saber quantos contatos vêm do Instagram, o botão "Descobrir meu perfil" da página de links já leva `?utm_source=instagram&utm_medium=bio` e a origem vai para a planilha. Nos anúncios ou posts, use o mesmo modelo em `/diagnostico/` e `/empresas/`, trocando `utm_source` e `utm_medium`.
+Endereços finais: `expandingenglish.com.br/` (site), `/diagnostico/`, `/empresas/`, `/links/`, `/privacidade/` e `/termos/`. **Link do Instagram:** `https://expandingenglish.com.br/links/`. Para saber quantos contatos vêm do Instagram, o botão "Diagnóstico 4D Express" da página de links já leva `?utm_source=instagram&utm_medium=bio` e a origem vai para a planilha. Nos anúncios ou posts, use o mesmo modelo em `/diagnostico/` e `/empresas/`, trocando `utm_source` e `utm_medium`.
 
-Depois de publicar, cadastre o site no **Google Search Console** (https://search.google.com/search-console) e envie `https://www.expandingenglish.com.br/sitemap.xml`.
+Depois de publicar, cadastre o site no **Google Search Console** (https://search.google.com/search-console) e envie `https://expandingenglish.com.br/sitemap.xml`.
 
 Confira os valores atuais na documentação oficial antes de configurar: <https://docs.github.com/pages>
 
@@ -274,7 +274,7 @@ Para quem for mexer no código depois, o porquê de algumas escolhas:
 
 Já confirmados pela Thayná: o número de WhatsApp do quiz, o endereço do LinkedIn, o TikTok e os dois e-mails da página de links. O YouTube (`youtube.com/@expandingenglish`) e a página da empresa no LinkedIn também foram enviados por ela.
 
-1. **Domínio e HTTPS:** siga "Domínio próprio" acima (DNS no Registro.br, `Enforce HTTPS` no GitHub). Já estão prontos com o endereço `https://www.expandingenglish.com.br`: `canonical`, `og:url`, `og:image` (`images/og-expanding-english.jpg`), dados estruturados (`url`, `logo`), `sitemap.xml`, `robots.txt` e `CNAME`.
+1. **Domínio e HTTPS:** siga "Domínio próprio" acima (DNS no Registro.br, `Enforce HTTPS` no GitHub). Já estão prontos com o endereço `https://expandingenglish.com.br`: `canonical`, `og:url`, `og:image` (`images/og-expanding-english.jpg`), dados estruturados (`url`, `logo`), `sitemap.xml`, `robots.txt` e `CNAME`.
 2. **Testar os botões no celular** depois de publicar: WhatsApp, resultado do quiz, Instagram, TikTok, YouTube, LinkedIn (pessoal e da empresa), os dois e-mails e os 6 botões de WhatsApp da página `/empresas/`.
 2b. **Testar o link compartilhado:** cole o endereço do site, de `/diagnostico/` e de `/empresas/` numa conversa de WhatsApp para conferir a imagem e o título. O WhatsApp guarda a prévia em cache: se mudar a imagem depois, o aviso demora a atualizar.
 3b. **Captura de contatos do quiz (obrigatório antes de divulgar):** siga `backend/LEIA-ME.md` e cole a URL em `LEAD_ENDPOINT` (`js/script.js`). Sem isso o quiz não pede contato, e a Política de Privacidade (que descreve a coleta) ficaria desalinhada com o site.
