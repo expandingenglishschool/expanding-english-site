@@ -1,5 +1,7 @@
 # Recebimento dos contatos do quiz (Diagnóstico 4D Express)
 
+> **Instalado em 08/12/2026.** Planilha "Leads Expanding English" e projeto Apps Script avulso "Captura de leads do site", ambos na conta expandingenglishschool@gmail.com (abra em script.google.com estando nessa conta). O projeto é avulso, e não ligado à planilha, porque o Apps Script ligado à planilha não abre quando há várias contas Google logadas no mesmo navegador. Por isso o código usa `PLANILHA_ID`. A URL `/exec` já está em `js/script.js`. Para atualizar o código: Implantar → Gerenciar implantações → lápis → Nova versão (a URL não muda).
+
 O site não tem servidor próprio. Os contatos do quiz vão para uma **planilha do Google** da Expanding English, por um pequeno script gratuito (Google Apps Script). Cada contato novo também chega por **e-mail**.
 
 Tempo: cerca de 10 minutos, uma vez só. É preciso estar logada na conta Google da Expanding English (a mesma do e-mail de aviso).

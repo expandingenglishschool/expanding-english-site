@@ -192,7 +192,7 @@ var winnerKey = 'ET';
 // Endereço (URL "/exec") do script do Google que recebe os contatos do quiz.
 // Enquanto estiver VAZIO, o quiz não pede contato: vai direto às perguntas e só oferece
 // o WhatsApp no final. Preencha depois de seguir backend/LEIA-ME.md.
-var LEAD_ENDPOINT = '';
+var LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyOZCjivggU8l5ZLKEIakM7QRLLHq7l9RYTw86yQF8v-OYLEKsaAHRm0ZSKGTQ3fcDY/exec';
 
 // Data (AAAA-MM-DD) da versão da Política de Privacidade que o visitante aceitou.
 // Vai junto com cada contato, como prova de consentimento. Atualize ao mudar a política.
@@ -273,7 +273,7 @@ function finishQuiz() {
     sendLead(leadPayload('fim'), function (ok) {
       if (!ok) {
         var note = document.getElementById('resultNote');
-        note.textContent = 'Não conseguimos registrar seu contato agora. Para falar com a equipe, use o botão abaixo.';
+        note.textContent = 'Não conseguimos registrar seu contato agora. Para falar com a Expanding English, use o botão abaixo.';
         note.hidden = false;
       }
       startAutoOpen();
@@ -292,7 +292,7 @@ function showResult() {
   document.getElementById('resultNote').hidden = true;
 
   var name = lead ? lead.nome : '';
-  var msg = 'Oi!' + (name ? ' Sou ' + name + '.' : '') + ' Acabei de fazer o Diagnóstico 4D Express da Expanding English e meu resultado foi: ' + r.tag + '. Quero entender isso a fundo.';
+  var msg = 'Olá, Expanding English!' + (name ? ' Sou ' + name + '.' : '') + ' Acabei de fazer o Diagnóstico 4D Express e meu resultado foi: ' + r.tag + '. Quero entender isso a fundo.';
   var waLink = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
   document.getElementById('resultCta').setAttribute('href', waLink);
 
