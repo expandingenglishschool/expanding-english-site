@@ -1,459 +1,463 @@
 <!DOCTYPE html>
-<!--
-  ============================================================================
-  EXPANDING ENGLISH — Site institucional (página única)
-  ============================================================================
-
-  TECNOLOGIAS
-  - HTML5 semântico (header, nav, main, section, footer).
-  - CSS3 em arquivo separado (css/styles.css): Flexbox + variáveis CSS.
-  - JavaScript puro, estilo ES5 (js/script.js): sem framework, sem build, sem npm.
-  - Fontes hospedadas no próprio site, pasta fonts/ (Staatliches nos títulos,
-    Manrope nos textos). Nenhum pedido a servidores externos.
-  - Hospedagem prevista: GitHub Pages (site 100% estático).
-
-  ARQUIVOS
-  - index.html      este arquivo: estrutura e textos da página
-  - css/fonts.css   declaração das fontes (arquivos em fonts/)
-  - css/styles.css  todo o visual: cores, tipografia, layout e responsivo
-  - js/script.js    menu mobile, rolagem suave e Diagnóstico 4D Express (quiz)
-  - fonts/          arquivos das fontes (.woff2) e suas licenças
-  - images/         logos (para fundo claro e para fundo escuro), ícones e fotos
-  - 404.html        página exibida quando o endereço não existe
-
-  ONDE EDITAR
-  - Textos: aqui, dentro de cada seção (cada uma tem um comentário no topo).
-  - Cores e fontes: css/styles.css, bloco :root no início do arquivo.
-  - Perguntas e resultados do quiz, número do WhatsApp: js/script.js.
-  - Fotos e logos: troque o arquivo em images/ mantendo o mesmo nome.
-  - Guia completo no README.md.
-
-  LINKS EXTERNOS
-  - WhatsApp: link curto oficial da Expanding English (repetido em 5 pontos
-    desta página; para trocar, use localizar e substituir).
-  - Instagram: @southaynaguimaraes (no rodapé).
-  ============================================================================
--->
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Expanding English — Diagnóstico e Performance em Inglês</title>
-  <meta name="description" content="Não é escola de inglês. É diagnóstico e performance comunicativa para profissionais que precisam que o inglês funcione quando mais importa.">
-  <meta name="theme-color" content="#0B3459">
+<!--
+  Home v2 (dez/2026): site B2B da Expanding English. Arquivo autocontido: CSS e JS ficam
+  aqui mesmo. Fotos em images/home-*.jpg, fonte em fonts/. Quiz continua em diagnostico/.
+  Todo contato vai para o WhatsApp Business da empresa, (62) 99650-4985.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expanding English | Comunicação em inglês para profissionais, equipes e empresas</title>
+<meta name="description" content="Workshops, palestras e trilhas de comunicação em inglês para equipes que atendem, vendem, recrutam e negociam com o mundo. Diagnóstico do time, Método 4D e relatório para o RH.">
+<meta name="theme-color" content="#1A5792">
+<link rel="canonical" href="https://expandingenglish.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Expanding English">
+<meta property="og:title" content="Expanding English | Comunicação em inglês para profissionais, equipes e empresas">
+<meta property="og:description" content="Workshops, palestras e trilhas de comunicação em inglês para equipes que atendem, vendem, recrutam e negociam com o mundo. Diagnóstico do time, Método 4D e relatório para o RH.">
+<meta property="og:url" content="https://expandingenglish.com.br/">
+<meta property="og:image" content="https://expandingenglish.com.br/images/og-expanding-english.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Dados estruturados (ajudam o Google a entender quem é a empresa). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Expanding English",
+  "url": "https://expandingenglish.com.br/",
+  "logo": "https://expandingenglish.com.br/images/icon.png",
+  "image": "https://expandingenglish.com.br/images/og-expanding-english.jpg",
+  "description": "Comunicação em inglês para profissionais, equipes e empresas: workshops, palestras, intensivos em grupo e trilhas, com o Método 4D.",
+  "founder": { "@type": "Person", "name": "Thayná Guimarães" },
+  "areaServed": "BR",
+  "sameAs": [
+    "https://instagram.com/expandingenglish",
+    "https://instagram.com/southaynaguimaraes",
+    "https://www.linkedin.com/in/thaynaguimaraes/",
+    "https://www.linkedin.com/company/expandingenglish/",
+    "https://www.youtube.com/@expandingenglish"
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="images/icone.svg">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/league-spartan-variable.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"League Spartan";src:url("fonts/league-spartan-variable.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+.quiz{margin-top:22px;font-size:18px}
+.quiz a{font-weight:600}
+</style>
+<style>
+/* VOICE elegante e direta: uma consultoria premium falando com RH e gestores
+   IDEA a escada de formatos, do primeiro encontro de baixo risco à trilha recorrente
+   PICTURE foto real da Thayná em reunião por vídeo + a escada desenhada em blocos azuis
+   COLOUR branco puro, títulos #1A5792, texto preto, faixa profunda #0F3557, gelo #F5F8FB
+   TYPE League Spartan (no lugar da KeepCalm até a licença) para tudo
+   LAYOUT topo: texto à esquerda e foto grande à direita; no celular texto, foto, botão */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--blue:#1A5792;--ocean:#2F7DA5;--deep:#0F3557;--navy:#0A2238;--ice:#F5F8FB;--mist:#EAF0F6;--line:#D6E2EE;--wa:#1A7F4B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "League Spartan",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--blue);font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.04}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08}
+h3{font-size:22px;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.lead{font-size:clamp(18px,1.6vw,20px);max-width:58ch}
+.label{color:var(--ocean);font-weight:600;font-size:15px;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:600 17px/1 "League Spartan",sans-serif;text-decoration:none;border:2px solid var(--blue);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ocean);outline-offset:3px}
+.btn.main{background:var(--blue);color:#fff}
+.btn.ghost{color:var(--blue);background:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1280px;margin:0 auto}
+.nav img{height:34px;width:auto}
+.nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{color:var(--navy);text-decoration:none;font-weight:500;font-size:16px}
+.nav nav a:hover{color:var(--blue)}
+.nav .btn{min-height:42px;padding:10px 18px;font-size:15px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .lead{margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--navy);font-size:15px}
+.trust b{color:var(--blue);font-size:20px;margin-right:4px}
+.photo{margin:0}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;max-height:640px;border-radius:20px;background:var(--mist)}
+.photo figcaption{margin-top:12px;background:var(--ice);border-radius:0 12px 12px 0;padding:12px 16px;font-size:15px;color:var(--ink);border-left:3px solid var(--blue)}
+/* setores */
+.ice{background:var(--ice)}
+.sect-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin-bottom:8px}
+.card p{font-size:16px}
+.ico{width:40px;height:40px;margin-bottom:14px;color:var(--blue)}
+/* travas */
+.travas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--blue)}
+.trava{padding:22px 22px 0 0}
+.trava+.trava{padding-left:22px;border-left:1px solid var(--line)}
+.trava q{display:block;font-size:19px;color:var(--navy);margin:10px 0 12px;quotes:"“" "”"}
+/* escada */
+.stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin-top:8px}
+.step{border-radius:16px 16px 0 0;color:#fff;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.step:nth-child(1){background:#4E86B0;min-height:300px}
+.step:nth-child(2){background:var(--ocean);min-height:360px}
+.step:nth-child(3){background:var(--blue);min-height:420px}
+.step:nth-child(4){background:var(--deep);min-height:480px}
+.step h3{color:#fff}
+.step .tag{align-self:flex-start;background:#fff;color:var(--deep);font-weight:600;font-size:14px;border-radius:999px;padding:5px 12px}
+.step ul{margin:0;padding-left:18px;font-size:16px}
+.step .meta{margin-top:auto;font-weight:600;font-size:15px;border-top:1px solid rgba(255,255,255,.35);padding-top:10px}
+.floor{height:10px;background:var(--navy);border-radius:0 0 8px 8px}
+.note{margin-top:18px;font-size:15px;color:var(--navy)}
+/* como funciona */
+.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block;color:var(--blue);font-size:19px}
+.callout{background:var(--ice);border-left:3px solid var(--blue);padding:18px 20px;border-radius:0 12px 12px 0;margin-top:24px}
+.d4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px}
+.d4 div{border-top:3px solid var(--blue);padding-top:8px;font-size:15px}
+.meet{margin-top:24px;border-radius:16px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.d4 b{display:block;color:var(--blue);font-size:18px}
+/* rh */
+.deep{background:var(--deep);color:#fff}
+.deep h2,.deep h3{color:#fff}
+.deep .label{color:#BFD6EA}
+.report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.sheet{background:#fff;color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.sheet h3{font-size:18px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;padding:6px 0}
+.bar{height:10px;background:var(--mist);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet small{display:block;margin-top:10px;color:#333;font-size:13px}
+.checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.checks li{padding-left:30px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px var(--ocean)}
+/* caso + sobre */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+blockquote{margin:0;font-size:clamp(20px,2vw,24px);line-height:1.35;color:var(--navy)}
+.who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.who img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;width:100%}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{background:var(--ice);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--navy)}
+/* 1:1 */
+.prem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.prem .card{border-top:3px solid var(--blue)}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:19px;color:var(--navy);padding:14px 36px 14px 0;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:26px;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 16px;max-width:70ch}
+/* final */
+.final{text-align:left;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:24px;align-items:center}
+footer{background:var(--navy);color:#fff;padding:40px max(5vw,16px)}
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:28px;max-width:1180px;margin:0 auto;font-size:15px}
+.foot img{height:34px;width:auto;margin-bottom:12px}
+.foot a{color:#fff}
+.foot b{display:block;margin-bottom:8px;color:#BFD6EA;font-weight:600}
 
-  <!-- Pré-visualização ao compartilhar o link (WhatsApp, LinkedIn, redes sociais) -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Expanding English — Diagnóstico e Performance em Inglês">
-  <meta property="og:description" content="Não é escola de inglês. É diagnóstico e performance comunicativa para profissionais que precisam que o inglês funcione quando mais importa.">
-  <link rel="canonical" href="https://expandingenglish.com.br/">
-  <meta property="og:site_name" content="Expanding English">
-  <meta property="og:url" content="https://expandingenglish.com.br/">
-  <meta property="og:image" content="https://expandingenglish.com.br/images/og-expanding-english.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-
-  <!-- Dados estruturados (ajudam o Google a entender quem é a empresa). -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Expanding English",
-    "url": "https://expandingenglish.com.br/",
-    "logo": "https://expandingenglish.com.br/images/icon.png",
-    "image": "https://expandingenglish.com.br/images/og-expanding-english.jpg",
-    "description": "Diagnóstico e desenvolvimento de performance comunicativa em inglês.",
-    "founder": { "@type": "Person", "name": "Thayná Guimarães" },
-    "sameAs": [
-      "https://instagram.com/southaynaguimaraes",
-      "https://www.linkedin.com/in/thaynaguimaraes/",
-      "https://www.linkedin.com/company/expandingenglish/"
-    ]
-  }
-  </script>
-
-  <!-- Ícone da aba do navegador -->
-  <link rel="icon" type="image/png" href="images/icon.png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-
-  <!-- Fontes hospedadas no próprio site (declaradas em css/fonts.css) -->
-  <link rel="preload" href="fonts/staatliches-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css">
-
-  <!-- Estilos do site -->
-  <link rel="stylesheet" href="css/styles.css">
+/* ficha */
+.ficha{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tabs button{font:600 16px "League Spartan",sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+form.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:18px}
+.f fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.f legend,.f label.t{font-weight:600;color:var(--navy);font-size:16px;padding:0;margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f input[type=text],.f select{font:16px "League Spartan",sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#000}
+.f input[type=text]:focus,.f select:focus{outline:3px solid var(--ocean);outline-offset:1px;border-color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:16px;background:#fff}
+.opts label:has(input:checked){border-color:var(--blue);background:var(--ice);color:var(--blue);font-weight:600}
+.opts.col{flex-direction:column}
+.opts.col label{border-radius:12px;align-items:flex-start;padding:12px 14px}
+.opts input{accent-color:var(--blue);width:18px;height:18px;flex:none;margin-top:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.consent input{accent-color:var(--blue);width:20px;height:20px;flex:none;margin-top:2px}
+.err{color:#A11;font-weight:600;font-size:15px;min-height:1px}
+.resul{background:var(--ice);border-left:3px solid var(--blue);border-radius:0 14px 14px 0;padding:18px 20px;margin-top:22px}
+.resul b{color:var(--blue);font-size:20px;display:block;margin:4px 0 6px}
+.priv{font-size:14px;margin-top:14px;color:#222}
+@media(min-width:901px){.ficha>div:first-child{position:sticky;top:90px}}
+@media(max-width:900px){.ficha{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+.nav nav{display:none}
+.nav .btn.wa{margin-left:auto}
+.hero,.how,.report,.split,.who,.sect-head,.final{grid-template-columns:minmax(0,1fr)}
+.grid3,.travas{grid-template-columns:minmax(0,1fr)}
+.trava+.trava{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:18px}
+.stairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.step{min-height:0!important;border-radius:16px}
+.floor{display:none}
+.prem{grid-template-columns:repeat(2,minmax(0,1fr))}
+.foot{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+.stairs,.prem{grid-template-columns:minmax(0,1fr)}
+.d4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav .btn span{display:none}
+.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
 <body>
 
-<!-- Atalho para quem navega por teclado ou leitor de tela: só aparece ao receber foco -->
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-
-<!--
-  ============================================================================
-  1. CABEÇALHO / MENU (fixo no topo)
-  Os itens do menu são botões que rolam até a seção (função scrollToSection,
-  em js/script.js). No celular, o botão hambúrguer abre e fecha o menu.
-  Logo com texto preto, para fundo claro: images/logo-light.png
-  ============================================================================
--->
-<header>
-  <nav class="wrap">
-    <div class="logo"><img src="images/logo-light.png" alt="Expanding English" width="480" height="136"></div>
-    <div class="navlinks" id="navlinks">
-      <button type="button" class="navlink" onclick="scrollToSection('metodo')">Método</button>
-      <button type="button" class="navlink" onclick="scrollToSection('diagnostico')">Diagnóstico</button>
-      <button type="button" class="navlink" onclick="scrollToSection('programas')">Programas</button>
-      <button type="button" class="navlink" onclick="scrollToSection('empresas')">Empresas</button>
-      <button type="button" class="navlink" onclick="scrollToSection('contato')">Contato</button>
-    </div>
-    <div class="navcta">
-      <button type="button" class="btn btn-ghost" onclick="scrollToSection('diagnostico')">Fazer diagnóstico</button>
-      <button type="button" class="navtoggle" id="navtoggle" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
-    </div>
+<header><div class="nav">
+  <a href="#topo" aria-label="Expanding English, início"><img src="images/logo-expanding-english.svg" alt="Expanding English"></a>
+  <nav aria-label="Principal">
+    <a href="#formatos">Formatos</a><a href="#como">Como funciona</a><a href="#rh">Para o RH</a><a href="#ficha">Ficha</a><a href="#sobre">Sobre</a><a href="#profissionais">Para profissionais</a>
   </nav>
-</header>
+  <a class="btn main wa" aria-label="Fale com a Expanding English no WhatsApp" href="https://wa.me/5562996504985?text=Ol%C3%A1%2C%20Expanding%20English!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20ingl%C3%AAs%20para%20a%20minha%20equipe." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg><span>Fale conosco</span></a>
+</div></header>
 
-<main id="conteudo" tabindex="-1">
-
-<!--
-  ============================================================================
-  2. HERO (primeira dobra)
-  Promessa principal + dois botões (quiz e WhatsApp) + foto da fundadora.
-  O selo "10+" fica sobre a foto (some no celular).
-  Foto: images/hero-thayna.jpg
-  ============================================================================
--->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow">Diagnóstico e performance em inglês</span>
-      <h1>O problema não é <em>o seu inglês.</em></h1>
-      <p class="lead">É a forma como ele foi construído. Existem só 3 motivos reais pra você travar bem na hora que mais importa — e cada um pede um caminho diferente. A gente descobre qual é o seu antes de indicar qualquer coisa.</p>
-      <div class="hero-ctas">
-        <button type="button" class="btn btn-primary" onclick="scrollToSection('diagnostico')">Descobrir meu perfil — grátis, 2 min →</button>
-        <a href="https://wa.me/message/PNPG6EUVRORQC1" target="_blank" rel="noopener" class="btn btn-ghost-dark">Conversar com a Expanding English</a>
-      </div>
-      <p class="hero-note">Sem promessa de fluência. Sem "aula experimental". Diagnóstico antes de prescrição — sempre.</p>
+<main id="topo">
+<section class="band"><div class="wrap hero">
+  <div>
+    <p class="label">Comunicação em inglês para profissionais, equipes e empresas</p>
+    <h1>Sua equipe sabe inglês. Na frente do cliente, ela trava.</h1>
+    <p class="lead">Workshops, palestras e trilhas de comunicação em inglês para equipes que atendem, vendem, recrutam e negociam com o mundo. Começa com um diagnóstico do time e termina com um relatório que o RH consegue usar.</p>
+    <div class="ctas">
+      <a class="btn main" href="#ficha">Aplicar para minha equipe</a>
+      <a class="btn ghost" href="#formatos">Ver os formatos</a>
     </div>
-    <div class="hero-photo">
-      <div class="hero-badge"><span class="n">10+</span>anos observando por que o inglês trava sob pressão</div>
-      <img src="images/hero-thayna.jpg" alt="Thayná Guimarães, fundadora da Expanding English" width="799" height="1065" fetchpriority="high">
-    </div>
+    <div class="trust"><span><b>10+</b>anos com comunicação sob pressão</span><span><b>4D</b>método próprio</span><span><b>Online</b>ou presencial</span></div>
   </div>
-</section>
+  <figure class="photo"><img src="images/home-hero.jpg" alt="Thayná Guimarães, fundadora da Expanding English, de blazer branco, sorrindo">
+    <figcaption>Treino em situação real: reunião, atendimento, entrevista. Não em lista de vocabulário.</figcaption></figure>
+</div></section>
 
-<!--
-  ============================================================================
-  3. MANIFESTO
-  Frase de posicionamento (esquerda) + texto de apoio (direita).
-  ============================================================================
--->
-<section id="manifesto">
-  <div class="wrap manifesto">
-    <blockquote>O mercado de inglês ensina <span>idioma.</span><br>A Expanding English resolve <span>problema.</span></blockquote>
-    <div class="m-body">
-      <p>Não existe fluência genérica. Existe inglês que funciona na reunião de segunda, na entrevista de terça, na apresentação de quarta.</p>
-      <p>Você não precisa de mais conteúdo. Precisa saber exatamente onde trava e por quê — e isso não se descobre com mais uma aula. Se descobre com diagnóstico.</p>
-      <p>Por isso a gente nunca começa pela aula. Começa sempre pelo D1: Diagnóstico.</p>
-    </div>
+<section class="band ice" id="setores"><div class="wrap">
+  <div class="sect-head">
+    <div><p class="label">Onde o inglês custa caro</p><h2>Para áreas em que um "sorry, can you repeat?" pesa no resultado</h2></div>
+    <p class="lead">O treinamento parte do que a equipe vive no dia a dia, não de um conteúdo padrão. Alguns contextos em que já começamos:</p>
   </div>
-</section>
+  <div class="grid3" id="setgrid"></div>
+</div></section>
 
-<!--
-  ============================================================================
-  4. DIAGNÓSTICO 4D EXPRESS (quiz interativo)
-  Só a moldura fica aqui. As perguntas e os 3 resultados (Estrutura Travada,
-  Contexto Errado, Bloqueio Disfarçado) são montados por js/script.js, que
-  preenche os elementos com id diagProgress, diagQLabel, diagQ, diagOpts e
-  resultTag, resultTitle, resultBody, resultCta.
-  O botão do resultado (resultCta) leva ao WhatsApp com mensagem pronta.
-  ============================================================================
--->
-<section id="diagnostico" class="navy-section">
-  <div class="wrap diag-head">
-    <span class="eyebrow">Diagnóstico 4D Express</span>
-    <h2>Qual dos 3 perfis é o seu?</h2>
-    <p>5 perguntas rápidas. No final, você sai sabendo exatamente qual dos 3 motivos reais está travando o seu inglês — e já fala com a equipe no WhatsApp.</p>
+<section class="band"><div class="wrap">
+  <div class="sect-head">
+    <div><p class="label">O diagnóstico</p><h2>Ninguém trava pelo mesmo motivo</h2></div>
+    <p class="lead">Antes de qualquer conteúdo, a gente descobre qual destes três perfis aparece mais no seu time. É isso que define o treino.</p>
   </div>
-  <div class="wrap">
-    <div class="diag-card">
-      <div class="diag-quiz" id="diagQuiz">
-        <div class="diag-progress" id="diagProgress"></div>
-        <div class="diag-q-label" id="diagQLabel">Pergunta 1 de 5</div>
-        <div class="diag-q" id="diagQ" tabindex="-1"></div>
-        <div class="diag-opts" id="diagOpts"></div>
-        <noscript><p class="diag-noscript">O diagnóstico precisa de JavaScript ativado. Se preferir, <a href="https://wa.me/message/PNPG6EUVRORQC1" target="_blank" rel="noopener">converse direto com a Expanding English</a>.</p></noscript>
-      </div>
-      <!--
-        ETAPA DE CONTATO — vem ANTES das perguntas (só aparece se LEAD_ENDPOINT estiver
-        preenchido em js/script.js). Nome, WhatsApp e e-mail obrigatórios, para o contato
-        já ficar salvo mesmo se a pessoa abandonar o quiz no meio. Dois consentimentos
-        separados: o 1º é necessário; o 2º (conteúdos) é opcional e começa desmarcado.
-        Nenhuma caixa vem marcada por padrão.
-      -->
-      <form class="diag-lead" id="diagLead" novalidate>
-        <div class="diag-q-label">Antes de começar</div>
-        <div class="diag-q" id="diagLeadTitle" tabindex="-1">Para onde enviamos o seu resultado?</div>
-        <p class="lead-intro">Você responde 5 perguntas, vê seu perfil de trava na hora e já pode falar com a equipe da Expanding English no WhatsApp.</p>
-
-        <div class="field">
-          <label for="leadName">Seu nome</label>
-          <input type="text" id="leadName" name="nome" autocomplete="name" maxlength="100" required>
-        </div>
-        <div class="field">
-          <label for="leadPhone">WhatsApp (com DDD)</label>
-          <input type="tel" id="leadPhone" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(62) 90000-0000" maxlength="20" required>
-        </div>
-        <div class="field">
-          <label for="leadEmail">E-mail</label>
-          <input type="email" id="leadEmail" name="email" autocomplete="email" maxlength="120" required>
-        </div>
-        <!-- Campo-isca contra robôs: invisível para pessoas; se vier preenchido, o envio é descartado -->
-        <div class="hp" aria-hidden="true"><label>Não preencha este campo <input type="text" id="leadWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-        <label class="check"><input type="checkbox" id="leadConsent">
-          <span>Li a <a href="privacidade/index.html" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Expanding English a usar meu nome, contato e respostas para me retornar sobre o diagnóstico.</span></label>
-        <label class="check"><input type="checkbox" id="leadMarketing">
-          <span><span class="opt">(opcional)</span> Quero receber conteúdos e novidades da Expanding English por WhatsApp ou e-mail. Posso cancelar quando quiser.</span></label>
-
-        <p class="lead-age">Este diagnóstico é para maiores de 18 anos. Se você é menor de idade, peça a um responsável para preencher.</p>
-        <p class="lead-error" id="leadError" role="alert"></p>
-
-        <button type="submit" class="btn btn-primary" id="leadSubmit">Começar o diagnóstico</button>
-      </form>
-
-      <div class="diag-result" id="diagResult">
-        <span class="tag" id="resultTag"></span>
-        <h3 id="resultTitle" tabindex="-1"></h3>
-        <p id="resultBody"></p>
-        <p class="diag-note" id="resultNote" role="status" hidden></p>
-        <a href="https://wa.me/message/PNPG6EUVRORQC1" target="_blank" rel="noopener" class="btn btn-primary" id="resultCta">Quero entender isso a fundo</a>
-        <!-- Contagem para abrir o WhatsApp sozinho (js/script.js, WHATSAPP_AUTO_OPEN_SECONDS). Sempre cancelável. -->
-        <p class="diag-auto" id="resultAuto" role="status" hidden>
-          <span aria-hidden="true">Abrindo o WhatsApp em <b id="autoSecs">8</b> s…</span>
-          <span class="sr-only">O WhatsApp vai abrir em alguns segundos. Use o botão Cancelar para ficar nesta página.</span>
-          <button type="button" class="diag-restart" id="autoCancel">Cancelar</button>
-        </p>
-        <div><button type="button" class="diag-restart" id="diagRestart">Refazer o diagnóstico</button></div>
-      </div>
-    </div>
+  <div class="travas">
+    <div class="trava"><h3>Estrutura Travada</h3><q>Eu sei as palavras, mas na hora a frase não sai.</q><p>O vocabulário existe, falta montar a frase rápido, sob pressão.</p></div>
+    <div class="trava"><h3>Contexto Errado</h3><q>Entendo tudo, mas nunca pratiquei de verdade.</q><p>Bom nível passivo, zero treino na situação real em que o inglês é cobrado.</p></div>
+    <div class="trava"><h3>Bloqueio Disfarçado</h3><q>Prefiro ficar quieta do que errar na frente dos outros.</q><p>O medo do julgamento vira silêncio em reunião, ligação e atendimento.</p></div>
   </div>
-</section>
+</div></section>
 
-<!--
-  ============================================================================
-  5. MÉTODO 4D
-  Quatro cards: D1 Diagnóstico, D2 Direção, D3 Desenvolvimento, D4 Desempenho.
-  Para mudar um passo, edite o card correspondente (mesma estrutura nos 4).
-  ============================================================================
--->
-<section id="metodo" class="mist">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Como funciona</span>
-      <h2>O Método 4D</h2>
-      <p>Diagnóstico, Direção, Desenvolvimento, Desempenho — nessa ordem, sempre. Pular uma etapa é o motivo pelo qual a maioria estuda inglês por anos e continua travando nos mesmos lugares.</p>
-    </div>
-    <div class="method-grid">
-      <div class="method-card"><span class="d">D1</span><h3>Diagnóstico</h3><p>Identificar o que trava de verdade — não em geral, no seu caso específico. Antes de qualquer prescrição.</p></div>
-      <div class="method-card"><span class="d">D2</span><h3>Direção</h3><p>Construir a trilha certa pro seu objetivo real. Nunca currículo padrão.</p></div>
-      <div class="method-card"><span class="d">D3</span><h3>Desenvolvimento</h3><p>Desenvolver a competência com acompanhamento real, checkpoint a cada 30 dias.</p></div>
-      <div class="method-card"><span class="d">D4</span><h3>Desempenho</h3><p>Validar que o inglês funciona na situação real que importa — com pressão, em tempo real.</p></div>
-    </div>
+<section class="band ice" id="formatos"><div class="wrap">
+  <div class="sect-head">
+    <div><p class="label">Formatos</p><h2>Comece pelo essencial. Evolua com resultado.</h2></div>
+    <p class="lead">Cada degrau entrega valor sozinho e prepara o próximo. A maioria das empresas começa pelo Workshop Diagnóstico.</p>
   </div>
-</section>
+  <div class="stairs" id="stairs"></div>
+  <div class="floor" aria-hidden="true"></div>
+</div></section>
 
-<!--
-  ============================================================================
-  6. PROGRAMAS (portfólio)
-  Seis cards com a mesma estrutura: rótulo (.k), título (h3), descrição (p) e
-  valor (.prog-price). Decisão de posicionamento: nenhum card mostra preço,
-  todos dizem "Sob consulta". O card com a classe "featured" é o de fundo
-  escuro (destaque). Para adicionar um programa, copie um card inteiro.
-  ============================================================================
--->
-<section id="programas">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Portfólio</span>
-      <h2>Do primeiro passo ao mais alto risco</h2>
-      <p>Do zero — do jeito certo — até o executivo que apresenta pra board lá fora. O nível muda. O diagnóstico primeiro, não.</p>
+<section class="band" id="como"><div class="wrap how">
+  <div>
+    <p class="label">Como um workshop acontece</p>
+    <h2>Em 60 a 90 minutos, a empresa sai sabendo onde o time trava</h2>
+    <div class="callout">Sem currículo padrão e sem promessa de fluência. O compromisso é com processo, prática e medição.</div>
+    <div class="d4">
+      <div><b>Diagnóstico</b>a causa da trava</div><div><b>Direção</b>o caminho com escopo</div><div><b>Desenvolvimento</b>treino em tempo real</div><div><b>Desempenho</b>validado no momento real</div>
     </div>
-    <div class="prog-grid">
-      <div class="prog-card">
-        <span class="k">Individual</span>
-        <h3>ESSENTIAL / EXCEPTIONAL / EXPERT</h3>
-        <p>Programas 1:1 por nível — de base (A2–B1) a alta performance e certificação (B2–C1). Assessment incluído como sessão 1.</p>
-        <div class="prog-price">Sob consulta<small>calibrado no Assessment</small></div>
-      </div>
-      <div class="prog-card featured">
-        <span class="k">Alto risco · avulso</span>
-        <h3>Simulação de Entrevista &amp; Prova Oral</h3>
-        <p>Sessão única de 90–120 min de simulação sob pressão real — entrevista de emprego, processo seletivo internacional, intercâmbio ou visto, prova oral de certificação (IELTS, Cambridge, TOEFL), apresentação ou Q&amp;A em inglês. Diagnóstico embutido, adaptado ao seu tipo de situação.</p>
-        <div class="prog-price">Sob consulta</div>
-      </div>
-      <div class="prog-card">
-        <span class="k">Grupo</span>
-        <h3>Inglês de Decisão</h3>
-        <p>Intensivo em grupo fechado, 8 semanas, 6–10 pessoas, com devolutiva individual em vídeo ao final.</p>
-        <div class="prog-price">Sob consulta</div>
-      </div>
-      <div class="prog-card">
-        <span class="k">13 a 17 anos</span>
-        <h3>Adolescentes Premium</h3>
-        <p>Mais estrutura e rigor que criança, sem ainda ser a aposta de carreira do adulto. Construção de base com continuidade real.</p>
-        <div class="prog-price">Sob consulta</div>
-      </div>
-      <div class="prog-card">
-        <span class="k">Certificação internacional</span>
-        <h3>IELTS · TOEFL · Cambridge · TOEIC · Pearson</h3>
-        <p>Diagnóstico de lacuna antes de começar. Trilha pela lacuna real — não pelo livro padrão.</p>
-        <div class="prog-price">Sob consulta</div>
-      </div>
-      <div class="prog-card">
-        <span class="k">Acompanhamento contínuo</span>
-        <h3>Acompanhamento Semanal — Simulação</h3>
-        <p>1 sessão de 60 min por semana, com simulação de alto risco. Pra quem tem um evento real se aproximando e quer ritmo fixo.</p>
-        <div class="prog-price">Sob consulta</div>
-      </div>
-    </div>
+    <img class="meet" src="images/home-reuniao.jpg" alt="Thayná conduzindo uma reunião em inglês por vídeo">
   </div>
-</section>
+  <ol class="steps">
+    <li><div><b>Contexto</b>Uma conversa rápida com o RH ou o gestor para entender a rotina da equipe e o foco do encontro.</div></li>
+    <li><div><b>Diagnóstico coletivo</b>Ao vivo, no começo do encontro: quem trava, onde e por quê.</div></li>
+    <li><div><b>Conteúdo aplicado</b>Frases, estruturas e estratégias para as situações que a equipe realmente enfrenta.</div></li>
+    <li><div><b>Prática</b>Simulações de atendimento, reunião ou negociação, com correção na hora.</div></li>
+    <li><div><b>Próximos passos</b>Relatório com o que apareceu e a recomendação objetiva de continuidade.</div></li>
+  </ol>
+</div></section>
 
-<!--
-  ============================================================================
-  7. EMPRESAS (B2B)
-  Coluna da esquerda: argumento + 3 pontos numerados.
-  Coluna da direita: cartão com Workshop Corporativo e Palestra Institucional
-  + botão de WhatsApp.
-  ============================================================================
--->
-<section id="empresas" class="mist">
-  <div class="wrap biz">
-    <div>
-      <span class="eyebrow">Para empresas</span>
-      <h2>Sua equipe não perde só vocabulário.<br>Perde clareza, agilidade e credibilidade.</h2>
-      <ul class="biz-list">
-        <li><b>01</b> Diagnóstico coletivo antes de qualquer conteúdo — nunca currículo padrão pra sala cheia.</li>
-        <li><b>02</b> Formato aplicado ao contexto real da equipe — reunião, atendimento, negociação internacional.</li>
-        <li><b>03</b> Relatório e recomendação de continuidade ao final — não é palestra e ponto final.</li>
-      </ul>
-    </div>
-    <div class="biz-card">
-      <h3>Workshop Corporativo</h3>
-      <p>60–120 min, presencial ou online. Contexto → diagnóstico coletivo → conteúdo aplicado → prática → próximos passos.</p>
-      <h3>Palestra Institucional</h3>
-      <p>45–60 min. Autoridade + geração de leads B2B, pra evento, congresso ou RH.</p>
-      <a href="https://wa.me/message/PNPG6EUVRORQC1" target="_blank" rel="noopener" class="btn btn-primary">Conversar sobre a equipe</a>
-      <a href="empresas/index.html" class="btn btn-ghost">Ver formatos e como funciona</a>
-    </div>
+<section class="band deep" id="rh"><div class="wrap report">
+  <div>
+    <p class="label">Para o RH e T&amp;D</p>
+    <h2>Treinamento que vira dado, não só presença</h2>
+    <ul class="checks">
+      <li>Diagnóstico inicial do grupo, por perfil de trava</li>
+      <li>Checkpoint a cada 30 dias nas trilhas recorrentes</li>
+      <li>Relatório de evolução para o RH, em linguagem de gestão</li>
+      <li>Recomendação clara de continuidade, sem empurrar pacote</li>
+    </ul>
   </div>
-</section>
-
-<!--
-  ============================================================================
-  8. CASES (prova social)
-  Três cards: perfil, situação e resultado (frase em destaque, classe .result).
-  Mesma estrutura nos três: copie um card para adicionar outro.
-  ============================================================================
--->
-<section id="cases">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Prova, não promessa</span>
-      <h2>O que muda quando o problema certo é tratado</h2>
-    </div>
-    <div class="case-grid">
-      <div class="case-card">
-        <span class="case-tag">Gestora · Operações</span>
-        <p>Competente, liderava equipe — e sumia toda vez que a reunião virava em inglês. Cinco meses de trabalho em estrutura mental, não em vocabulário novo.</p>
-        <div class="result">"Me ouvi falando e não reconheci a própria voz — no bom sentido."</div>
-      </div>
-      <div class="case-card">
-        <span class="case-tag">RH · Processo seletivo internacional</span>
-        <p>Sabia a resposta, não conseguia formulá-la no ritmo que a entrevista final exigia. Seis sessões focadas em reorganização da resposta oral sob tempo.</p>
-        <div class="result">Aprovada — comunicação elogiada como clara pelo recrutador.</div>
-      </div>
-      <div class="case-card">
-        <span class="case-tag">Seleção internacional · 3ª tentativa</span>
-        <p>Inglês passivo muito forte, inglês ativo travado havia anos. Diagnóstico identificou o gap exato entre entender e produzir sob pressão.</p>
-        <div class="result">Aprovado — mensagem enviada às 23h do próprio dia.</div>
-      </div>
-    </div>
+  <div class="sheet" role="img" aria-label="Exemplo de relatório de evolução com quatro indicadores">
+    <h3>Relatório de evolução · Equipe de recepção</h3>
+    <div id="rows"></div>
+    <small>Exemplo ilustrativo de formato. Os números de cada empresa vêm do diagnóstico real.</small>
   </div>
-</section>
+</div></section>
 
-<!--
-  ============================================================================
-  9. SOBRE (fundadora)
-  Foto (esquerda) + história e 3 números de credencial (direita).
-  Foto: images/about-thayna.jpg
-  ============================================================================
--->
-<section id="sobre" class="mist">
-  <div class="wrap about">
-    <div class="about-photo"><img src="images/about-thayna.jpg" alt="Thayná Guimarães na Expanding English" width="799" height="1065" loading="lazy"></div>
-    <div>
-      <span class="eyebrow">Quem diagnostica</span>
-      <h2>Thayná Guimarães</h2>
-      <p>Formada em Direito. Fez tudo que se esperava — faculdade, estágio, OAB, primeiro escritório. E percebeu que o que mais queria entender não era lei: era por que o inglês de gente competente falhava exatamente na hora que mais importava.</p>
-      <p>O raciocínio analítico da advocacia virou o método de diagnóstico da Expanding English. Não vende aula — vende diagnóstico, direção, desenvolvimento e desempenho, com programas construídos pro caso específico de cada pessoa.</p>
-      <div class="about-creds">
-        <div><b>10+</b><span>anos observando padrões</span></div>
-        <div><b>3</b><span>perfis de trava nomeados</span></div>
-        <div><b>4D</b><span>método proprietário</span></div>
-      </div>
-    </div>
+<section class="band"><div class="wrap split">
+  <div><p class="label">Caso real, nome preservado</p><h2>Sete anos de curso e silêncio em toda reunião em inglês</h2></div>
+  <div>
+    <blockquote>Gerente de Operações. O diagnóstico mostrou que o problema não era vocabulário, era montar a frase sob pressão. Em cinco meses de trabalho na estrutura, ela conduziu uma reunião com a liderança internacional.</blockquote>
   </div>
-</section>
+</div></section>
 
-<!--
-  ============================================================================
-  10. CONTATO / CTA FINAL
-  Último convite: quiz ou conversa direta no WhatsApp.
-  ============================================================================
--->
-<section id="contato" class="navy-section final-cta">
-  <div class="wrap">
-    <h2>O inglês que trava na hora que importa não pede mais estudo.<br>Pede diagnóstico certo.</h2>
-    <p>Dois minutos agora, ou uma conversa direta comigo — você escolhe por onde começar.</p>
-    <div class="final-ctas">
-      <button type="button" class="btn btn-primary" onclick="scrollToSection('diagnostico')">Fazer o diagnóstico grátis</button>
-      <a href="https://wa.me/message/PNPG6EUVRORQC1" target="_blank" rel="noopener" class="btn btn-ghost-dark">Conversar com a Expanding English</a>
-    </div>
+<section class="band ice" id="sobre"><div class="wrap who">
+  <img src="images/home-sobre.jpg" alt="Retrato de Thayná Guimarães de vestido azul-marinho, sorrindo">
+  <div>
+    <p class="label">Quem conduz</p>
+    <h2>Thayná Guimarães</h2>
+    <p class="lead" style="margin-top:14px">Fundadora da Expanding English e criadora do Método 4D. Ex-advogada, há mais de 10 anos observa por que o inglês de profissionais competentes trava justamente na hora que mais importa, e treina equipes para falar com clareza nesses momentos.</p>
+    <div class="facts"><span>Fundou a empresa em 2020</span><span>Criadora do Método 4D</span><span>Workshops online e presenciais</span></div>
   </div>
-</section>
+</div></section>
 
+<section class="band" id="profissionais"><div class="wrap">
+  <div class="sect-head">
+    <div><p class="label">Para profissionais</p><h2>Programas individuais Premium</h2></div>
+    <p class="lead">Para quem tem uma decisão de carreira em inglês pela frente. Tudo começa por uma ficha curta, com uma leitura prévia do seu perfil de trava.</p>
+  </div>
+  <div class="prem">
+    <div class="card"><h3>ESSENTIAL</h3><p>Base estruturada para destravar a fala com segurança.</p></div>
+    <div class="card"><h3>EXCEPTIONAL</h3><p>Reuniões, apresentações e entrevistas com treino intensivo.</p></div>
+    <div class="card"><h3>EXPERT</h3><p>Alto nível para negociação, liderança e contextos críticos.</p></div>
+    <div class="card"><h3>Duo, Trio e Grupo</h3><p>Inglês de Decisão: intensivo de 6 a 10 pessoas, com feedback em vídeo.</p></div>
+  </div>
+  <div class="ctas" style="margin-top:24px"><a class="btn ghost" href="#ficha" id="go-pro">Preencher a ficha individual</a></div>
+  <p class="quiz">Prefere começar sozinho? Faça o <a href="diagnostico/">Diagnóstico 4D Express</a>: é grátis, leva 2 minutos e mostra o seu perfil de trava.</p>
+</div></section>
+
+<section class="band" id="ficha"><div class="wrap ficha">
+  <div>
+    <p class="label">Ficha de aplicação</p>
+    <h2>Conte o contexto. A conversa já começa no ponto certo.</h2>
+    <p class="lead" style="margin-top:14px">Leva 2 minutos. Ao final, você vê uma leitura prévia do perfil de trava mais provável e as respostas seguem para a Expanding English, já organizadas. Nós retornamos com o próximo passo.</p>
+    <div class="resul" id="resul" hidden><span class="label">Leitura prévia</span><b id="rtit"></b><p id="rtxt"></p></div>
+    <p class="priv">Nada fica salvo no site. As respostas só são enviadas quando você toca em enviar no WhatsApp. <a href="privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+  </div>
+  <div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="t-emp" aria-selected="true">Para minha empresa</button>
+      <button type="button" role="tab" id="t-pro" aria-selected="false">Para mim</button>
+    </div>
+    <form class="f" id="fx" novalidate></form>
+  </div>
+</div></section>
+
+<section class="band ice"><div class="wrap" style="max-width:860px">
+  <p class="label">Perguntas frequentes</p>
+  <h2 style="margin-bottom:16px">Antes de conversar</h2>
+  <div id="faq"></div>
+</div></section>
+
+<section class="band"><div class="wrap final">
+  <div><h2>Vamos olhar para a sua equipe?</h2><p class="lead" style="margin-top:12px">Conte o contexto da sua equipe. A Expanding English conduz os próximos passos, da primeira conversa à reunião com a Thayná e à proposta.</p></div>
+  <div class="ctas"><a class="btn main" href="#ficha">Preencher a ficha</a><a class="btn ghost wa" href="https://wa.me/5562996504985?text=Ol%C3%A1%2C%20Expanding%20English!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20ingl%C3%AAs%20para%20a%20minha%20equipe." target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+</div></section>
 </main>
 
-<!--
-  ============================================================================
-  11. RODAPÉ
-  Decisão de projeto: só o essencial (logo, Instagram, WhatsApp e direitos).
-  Sem nome completo, endereço ou dados cadastrais da empresa na página.
-  O ano do © é preenchido automaticamente pelo js/script.js (span id="year").
-  Logo com texto branco, para fundo escuro: images/logo-dark.png
-  ============================================================================
--->
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="logo"><img src="images/logo-dark.png" alt="Expanding English" width="480" height="136" loading="lazy"></div>
-      <div class="foot-links">
-        <a href="https://instagram.com/southaynaguimaraes" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://wa.me/message/PNPG6EUVRORQC1" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-    <div class="foot-legal">
-      © <span id="year"></span> Expanding English. Diagnóstico e performance comunicativa em inglês.<br>
-      <a href="privacidade/index.html">Privacidade</a> · <a href="termos/index.html">Termos de Uso</a>
-    </div>
-  </div>
-</footer>
+<footer><div class="foot">
+  <div><img src="images/logo-rodape.svg" alt="Expanding English"><p>Comunicação em inglês para profissionais, equipes e empresas.</p></div>
+  <div><b>Contato</b><a href="https://wa.me/5562996504985?text=Ol%C3%A1%2C%20Expanding%20English!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20ingl%C3%AAs%20para%20a%20minha%20equipe." target="_blank" rel="noopener">WhatsApp (62) 99650-4985</a><br><a href="mailto:expandingenglishschool@gmail.com">expandingenglishschool@gmail.com</a><br><br><a href="diagnostico/">Diagnóstico 4D Express</a></div>
+  <div><b>Redes</b><a href="https://instagram.com/expandingenglish" target="_blank" rel="noopener">Instagram @expandingenglish</a><br><a href="https://instagram.com/southaynaguimaraes" target="_blank" rel="noopener">Instagram @southaynaguimaraes</a><br><a href="https://www.linkedin.com/in/thaynaguimaraes/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@expandingenglish" target="_blank" rel="noopener">YouTube</a><br><br><a href="privacidade/">Privacidade</a> · <a href="termos/">Termos de uso</a><br>© 2026 Expanding English</div>
+</div></footer>
 
-<!-- Script do site (carregado por último para o HTML já existir quando ele rodar) -->
-<script src="js/script.js"></script>
+<script>
+{
+const WA="https://wa.me/5562996504985?text="+encodeURIComponent("Olá, Expanding English! Vim pelo site e quero conversar sobre inglês para a minha equipe.");
+for(const a of document.querySelectorAll("a.wa")){a.href=WA;a.target="_blank";a.rel="noopener"}
+
+const PERF={a:["Estrutura Travada","A equipe tem vocabulário, mas a frase não sai na velocidade que a situação pede. O treino começa por estruturas prontas para os momentos que mais se repetem."],b:["Contexto Errado","O inglês existe no papel, mas nunca foi treinado na situação real. O treino começa por simulações do dia a dia da equipe, com correção na hora."],c:["Bloqueio Disfarçado","O conhecimento está lá, o medo de errar na frente dos outros é que trava. O treino começa por ambiente seguro e exposição gradual, medida a cada etapa."],d:["Ainda indefinido","Sem problema. É exatamente isso que o diagnóstico coletivo descobre no primeiro encontro."]};
+const PERFP={a:"Eu sei as palavras, mas na hora a frase não sai",b:"Entendo bem, mas nunca pratiquei em situação real",c:"Prefiro ficar em silêncio a errar na frente dos outros",d:"Não sei dizer"};
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const txt=(id,l,ph,req)=>`<div><label class="t" for="${id}">${l}${req?" *":""}</label><input type="text" id="${id}" name="${id}" placeholder="${ph}" ${req?"required":""} autocomplete="off"></div>`;
+const sel=(id,l,os,req)=>`<div><label class="t" for="${id}">${l}${req?" *":""}</label><select id="${id}" name="${id}" ${req?"required":""}><option value="">Selecione</option>${os.map(o=>`<option>${o}</option>`).join("")}</select></div>`;
+const chk=(n,l,os,type="checkbox",col=false)=>`<fieldset><legend>${l}</legend><div class="opts${col?" col":""}">${os.map(([v,x])=>`<label><input type="${type}" name="${n}" value="${v}">${x}</label>`).join("")}</div></fieldset>`;
+const ORIG=["Instagram","LinkedIn","Indicação","Google","Evento ou palestra","Outro"];
+const FORMS={
+emp:()=>`<div class="two">${txt("nome","Seu nome","Nome e sobrenome",1)}${txt("cargo","Seu cargo","Ex.: Gerente de RH",1)}</div>
+<div class="two">${txt("empresa","Empresa","Nome da empresa",1)}${sel("setor","Setor",["Hotelaria e turismo","Atendimento e recepção","Vendas e comercial","RH e recrutamento","Indústria e operações","Tecnologia","Saúde","Educação e universidades","Outro"],1)}</div>
+${sel("qtd","Quantas pessoas precisam do inglês?",["Até 5","6 a 10","11 a 25","26 a 50","Mais de 50"],1)}
+${chk("sit","Em quais situações o inglês pesa hoje?",[["Atendimento a clientes","Atendimento a clientes"],["Reuniões","Reuniões"],["Vendas e negociação","Vendas e negociação"],["Entrevistas e recrutamento","Entrevistas e recrutamento"],["Apresentações","Apresentações"],["E-mails e ligações","E-mails e ligações"]])}
+${chk("perfil","O que você mais observa na equipe? *",[["a","Sabem as palavras, mas a frase não sai na hora"],["b","Entendem bem, mas nunca praticaram na situação real"],["c","Preferem ficar em silêncio a errar na frente dos outros"],["d","Ainda não sei dizer"]],"radio",true)}
+${sel("formato","Qual formato interessa agora?",["Palestra Institucional","Workshop Diagnóstico","Intensivo em Grupo","Trilha Recorrente","Quero uma recomendação"],1)}
+<div class="two">${sel("prazo","Para quando?",["Este mês","Próximos 3 meses","Este semestre","Ainda sem data"],1)}${sel("origem","Como conheceu a Expanding English?",ORIG,0)}</div>`,
+pro:()=>`<div class="two">${txt("nome","Seu nome","Nome e sobrenome",1)}${txt("cargo","Cargo e área","Ex.: Analista financeira",1)}</div>
+${sel("objetivo","Qual decisão de carreira está à sua frente?",["Entrevista de emprego","Promoção ou novo cargo","Reuniões e apresentações no trabalho","Certificação (IELTS, TOEFL, Cambridge)","Mudança de país ou bolsa","Outra"],1)}
+${sel("nivel","Como você descreveria seu inglês hoje?",["Nunca estudei","Básico","Intermediário","Avançado, mas travo"],1)}
+${chk("perfil","Quando o inglês trava, o que acontece? *",[["a",PERFP.a],["b",PERFP.b],["c",PERFP.c],["d",PERFP.d]],"radio",true)}
+<div class="two">${sel("prazo","Para quando?",["Próximas 4 semanas","Próximos 3 meses","Este ano","Ainda sem data"],1)}${sel("origem","Como me conheceu?",ORIG,0)}</div>`};
+let mode="emp";
+const fx=document.getElementById("fx");
+const tail=`<label class="consent"><input type="checkbox" id="ok"> <span>Concordo em enviar estas respostas pelo WhatsApp para a Expanding English responder ao meu contato, conforme a Política de Privacidade.</span></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn main" type="submit" style="justify-self:start;cursor:pointer">Ver leitura prévia e enviar</button>
+<a class="btn ghost" id="send" target="_blank" rel="noopener" hidden style="justify-self:start">Enviar no WhatsApp</a>`;
+const render=()=>{fx.innerHTML=FORMS[mode]()+tail;document.getElementById("resul").hidden=true;
+ for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",String(b.id==="t-"+mode))};
+document.getElementById("t-emp").addEventListener("click",()=>{mode="emp";render()});
+document.getElementById("t-pro").addEventListener("click",()=>{mode="pro";render()});
+document.getElementById("go-pro").addEventListener("click",()=>{mode="pro";render()});
+fx.addEventListener("input",()=>{document.getElementById("send").hidden=true});
+fx.addEventListener("submit",ev=>{ev.preventDefault();
+ const fd=new FormData(fx),err=document.getElementById("err");
+ const miss=[...fx.querySelectorAll("[required]")].filter(i=>!i.value.trim());
+ if(miss.length){err.textContent="Preencha os campos com *.";miss[0].focus();return}
+ if(!fd.get("perfil")){err.textContent="Escolha uma opção sobre o que acontece quando o inglês trava.";return}
+ if(!document.getElementById("ok").checked){err.textContent="Marque a concordância para enviar.";return}
+ err.textContent="";
+ const g=k=>(fd.get(k)||"").toString().trim(),p=g("perfil"),[pt,px]=PERF[p];
+ document.getElementById("rtit").textContent=(mode==="emp"?"Sinal mais forte na equipe: ":"Seu sinal mais forte: ")+pt;
+ document.getElementById("rtxt").textContent=mode==="emp"?px:px.replace("A equipe tem","Você tem").replace("da equipe","do seu dia a dia");
+ document.getElementById("resul").hidden=false;
+ const L=mode==="emp"?[
+  "Olá, Expanding English! Preenchi a ficha de aplicação para empresas no site.",
+  "","Nome: "+g("nome")+" ("+g("cargo")+")","Empresa: "+g("empresa")+" · "+g("setor"),"Pessoas: "+g("qtd"),
+  "Situações: "+(fd.getAll("sit").join(", ")||"não informado"),"O que observo: "+({a:"a frase não sai na hora",b:"nunca praticaram na situação real",c:"preferem silêncio a errar",d:"ainda não sei"})[p],
+  "Formato: "+g("formato"),"Prazo: "+g("prazo"),g("origem")?"Origem: "+g("origem"):""]:[
+  "Olá, Expanding English! Preenchi a ficha individual no site.",
+  "","Nome: "+g("nome")+" ("+g("cargo")+")","Objetivo: "+g("objetivo"),"Nível: "+g("nivel"),"Quando trava: "+PERFP[p],"Prazo: "+g("prazo"),g("origem")?"Origem: "+g("origem"):""];
+ const s=document.getElementById("send");s.href="https://wa.me/5562996504985?text="+encodeURIComponent(L.filter((x,i)=>x||i===1).join("\n"));s.hidden=false;s.focus();
+});
+render();
+const ic={
+ hotel:'<path d="M3 20V8l9-4 9 4v12M7 20v-5h10v5M7 11h2M11 11h2M15 11h2"/>',
+ chat:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ sale:'<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>',
+ people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/>',
+ meet:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ uni:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>'};
+const sets=[["hotel","Hotelaria e turismo","Recepção, check-in, concierge e reclamações de hóspedes estrangeiros."],["chat","Atendimento e recepção","O primeiro contato com cliente, visitante ou parceiro, sem travar."],["sale","Vendas e comercial","Apresentar, contornar objeção e fechar com clientes internacionais."],["people","RH e recrutamento","Entrevistas, onboarding e conversas com candidatos em inglês."],["meet","Liderança e reuniões","Falar, discordar e decidir em reuniões com matriz e parceiros."],["uni","Universidades","Palestras e workshops para alunos que vão disputar vagas e bolsas."]];
+document.getElementById("setgrid").innerHTML=sets.map(([k,t,d])=>`<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join("");
+const steps=[
+ ["Para eventos e semanas de RH","Palestra Institucional",["Os 3 perfis de trava","Para o público todo da empresa","Abre a conversa sobre o tema"],"45 a 60 min · grupos grandes"],
+ ["Porta de entrada","Workshop Diagnóstico",["Diagnóstico coletivo ao vivo","Prática no contexto da equipe","Relatório e próximos passos"],"60 a 90 min · online ou presencial"],
+ ["Para um grupo focado","Intensivo em Grupo",["Inglês de Decisão","Simulações com feedback em vídeo","Um objetivo comum ao grupo"],"8 semanas · 6 a 10 pessoas"],
+ ["Para quem quer constância","Trilha Recorrente",["Plano por área ou cargo","Checkpoint a cada 30 dias","Relatório de evolução ao RH"],"Contrato contínuo · formato sob medida"]];
+document.getElementById("stairs").innerHTML=steps.map(([tag,t,l,m])=>`<div class="step"><span class="tag">${tag}</span><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul><p class="meta">${m}</p></div>`).join("");
+const rows=[["Clareza da fala",42,71],["Agilidade na resposta",35,64],["Segurança percebida",30,68],["Vocabulário do setor",55,80]];
+document.getElementById("rows").innerHTML=rows.map(([n,a,b])=>`<div class="row"><span>${n}</span><div class="bar" title="Início ${a}%, agora ${b}%"><i style="width:${b}%"></i></div><span>${a}→${b}</span></div>`).join("");
+const faq=[["É online ou presencial?","Os dois. Workshops e palestras funcionam bem nos dois formatos. Trilhas recorrentes costumam ser online, com encontros presenciais quando a empresa quiser."],["Quantas pessoas podem participar?","Palestras atendem grupos grandes. Workshops funcionam melhor com até 25 pessoas. O Intensivo em Grupo é fechado em 6 a 10 pessoas para todo mundo praticar."],["Como funciona a proposta?","Cada projeto é desenhado para o contexto da empresa. Depois de entender a equipe e o objetivo, apresentamos uma proposta com escopo, formato, entregas e investimento."],["Vocês garantem fluência?","Não. Ninguém sério garante. O que garantimos é processo: diagnóstico, prática no contexto real e medição de evolução, com relatório."],["A equipe precisa ter o mesmo nível?","Não. O diagnóstico coletivo mapeia os perfis e o treino é desenhado para o grupo real que está na sala."]];
+document.getElementById("faq").innerHTML=faq.map(([q,a],i)=>`<details${i===0?" open":""}><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+</script>
 </body>
 </html>

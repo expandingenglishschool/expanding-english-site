@@ -4,7 +4,7 @@ Endereço oficial: **https://expandingenglish.com.br**
 
 Este repositório tem estas páginas:
 
-1. **Site institucional** de página única: `index.html`.
+1. **Site institucional** de página única: `index.html`. Desde dez/2026 é a **home v2, B2B**: workshops, palestras, intensivos e trilhas para empresas, ficha de aplicação que abre o WhatsApp da empresa com as respostas, e programas individuais. É autocontida: o CSS e o JS ficam dentro do próprio `index.html` (não usa `css/styles.css` nem `js/script.js`), fonte League Spartan em `fonts/`, fotos em `images/home-*.jpg`, logo do rodapé em `images/logo-rodape.svg` (símbolo original, escrita branca). O quiz continua em `/diagnostico/`. A versão anterior da home está no histórico do Git.
 2. **Página de links** (o "link na bio" do Instagram @southaynaguimaraes): `links/index.html`.
 3. **Landing do Diagnóstico 4D Express**: `diagnostico/index.html` (`/diagnostico/`). Tem o quiz já na primeira dobra.
 4. **Landing para empresas** (workshop, palestra e treinamento): `empresas/index.html` (`/empresas/`).
