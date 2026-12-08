@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * EXPANDING ENGLISH — backend/captura-de-leads.gs   (versão 2)
+ * EXPANDING ENGLISH — backend/captura-de-leads.gs   (versão 2.1)
  * Recebe os contatos do Diagnóstico 4D Express, grava numa planilha do Google e
  * avisa por e-mail.
  * ============================================================================
@@ -30,6 +30,7 @@
 
 // ---- CONFIGURAÇÃO (edite só aqui) -----------------------------------------
 var EMAIL_AVISO = 'expandingenglishschool@gmail.com';  // quem recebe os avisos
+var PLANILHA_ID = '1Casz8wwKy385-jBOxfBDEUIy0q0BSfk-RB3GCWxaVCs';  // planilha "Leads Expanding English" (conta expandingenglishschool). Vazio = usar a planilha à qual o script está ligado
 var NOME_DA_ABA = 'Leads';
 var LINHAS_PARA_PROCURAR = 1000;   // quantas linhas recentes olhar ao procurar o "id"
 // ----------------------------------------------------------------------------
@@ -110,7 +111,7 @@ function doPost(e) {
 function doGet() { return resposta_('servico ativo'); }
 
 function abaLeads_() {
-  var planilha = SpreadsheetApp.getActiveSpreadsheet();
+  var planilha = PLANILHA_ID ? SpreadsheetApp.openById(PLANILHA_ID) : SpreadsheetApp.getActiveSpreadsheet();
   var aba = planilha.getSheetByName(NOME_DA_ABA) || planilha.insertSheet(NOME_DA_ABA);
   if (aba.getLastRow() === 0) {
     aba.appendRow(CABECALHO);
